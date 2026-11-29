@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#f8fafc"/>
+  <text x="450" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#1e293b">
+    JavaScript Stack and Heap Working
+  </text>
+
+  <rect x="55" y="90" width="315" height="340" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="212" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#1d4ed8">
+    STACK
+  </text>
+
+  <rect x="105" y="155" width="215" height="70" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="212" y="185" text-anchor="middle" font-family="monospace" font-size="17" fill="#1e293b">
+    let userOne
+  </text>
+  <text x="212" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#475569">
+    stores reference (address)
+  </text>
+
+  <rect x="105" y="285" width="215" height="70" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="212" y="315" text-anchor="middle" font-family="monospace" font-size="17" fill="#1e293b">
+    let userTwo
+  </text>
+  <text x="212" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#475569">
+    stores same reference
+  </text>
+
+  <rect x="530" y="90" width="315" height="340" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="687" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#15803d">
+    HEAP
+  </text>
+
+  <rect x="580" y="170" width="215" height="170" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="687" y="205" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold" fill="#1e293b">
+    userOne object
+  </text>
+  <line x1="600" y1="220" x2="775" y2="220" stroke="#86efac" stroke-width="2"/>
+  <text x="687" y="250" text-anchor="middle" font-family="monospace" font-size="15" fill="#1e293b">
+    email: "john@google.com"
+  </text>
+  <text x="687" y="290" text-anchor="middle" font-family="monospace" font-size="15" fill="#1e293b">
+    upi: "john@upi"
+  </text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <path d="M320,190 C400,190 470,255 580,255" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M320,320 C420,320 480,285 580,285" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#arrow)"/>
+
+  <rect x="55" y="445" width="790" height="50" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="450" y="476" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#4c1d95">
+    userTwo = userOne copies the reference, so both variables modify the same heap object.
+  </text>
+</svg>

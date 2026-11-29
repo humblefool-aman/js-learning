@@ -1,0 +1,11 @@
+
+
+Control flow in JavaScript refers to the order in which statements are executed in a program.
+
+By default, JavaScript executes code from top to bottom (sequential execution). However, control flow statements allow us to change this execution order based on conditions, loops, or specific instructions.
+
+There are mainly 3 types of control flow:
+1. Conditional Statements
+2. Loops (Iteration)
+3. Jump Statements
+
