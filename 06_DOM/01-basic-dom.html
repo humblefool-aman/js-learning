@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Introduction</title>
+</head>
+<body>
+  <!--
+    Open this file in a browser, then open DevTools:
+    Windows/Linux: Ctrl + Shift + I
+    macOS: Command + Option + I
+  -->
+
+  <div class="bg-black">
+    <h1 id="main-heading" class="heading">DOM Learning Chapter 1 <span style="display: none;">by Aman</span></h1>
+    <p class="description">Lorem ipsum dolor sit amet consectetur.</p>
+  </div>
+
+  <section id="topics" class="topics">
+    <h2>DOM Topics</h2>
+    <ul>
+      <li class="topic">Document</li>
+      <li class="topic">Window</li>
+      <li class="topic">Elements</li>
+    </ul>
+    <span>Visible text</span>
+    <span id="hidden-text" style="display: none;">Hidden text</span>
+  </section>
+
+  <script>
+    // ============================================================
+    // 1. Window and document
+    // ============================================================
+
+    console.log(window);
+    // Output: The browser Window object.
+    // The Window object represents the browser tab and global environment.
+
+    console.log(document);
+    // Output: The HTMLDocument object.
+    // The Document object represents the loaded HTML page.
+
+    console.log(document.URL);
+    // Output: The complete URL of the opened HTML page.
+
+    console.log(document.title);
+    // Output: "DOM Introduction"
+
+    console.log(document.body);
+    // Output: The complete <body> element and all of its children.
+
+
+    // ============================================================
+    // 2. Selecting one element
+    // ============================================================
+
+    const heading = document.getElementById("main-heading");
+
+    console.log(heading);
+    // Output: <h1 id="main-heading" class="heading">...</h1>
+
+    console.log(heading.id);
+    // Output: "main-heading"
+
+    console.log(heading.className);
+    // Output: "heading"
+
+    console.log(document.querySelector("#main-heading"));
+    // Output: The first element whose CSS selector is #main-heading.
+
+    console.log(document.querySelector(".heading"));
+    // Output: The first element with the class "heading".
+
+
+    // ============================================================
+    // 3. Reading text and HTML
+    // ============================================================
+
+    console.log(heading.innerHTML);
+    // Output: "DOM Learning Chapter 1 <span style="display: none;">by Aman</span>"
+
+    console.log(heading.innerText);
+    // Output: "DOM Learning Chapter 1"   -- only visible test
+
+    console.log(heading.textContent);
+    // Output: "DOM Learning Chapter 1 by Aman"   -- all text content
+
+    console.log(document.querySelector("#hidden-text").innerText);
+    // Output: "" because the element is hidden with CSS.
+
+    console.log(document.querySelector("#hidden-text").textContent);
+    // Output: "Hidden text" even though the element is hidden.
+
+    // innerHTML also parses HTML. Avoid it with untrusted user input.
+    heading.innerHTML = "<em>DOM Learning Chapter 1</em>";
+    // Output: The h1 now contains an emphasized text element.
+
+
+    // ============================================================
+    // 4. Selecting multiple elements
+    // ============================================================
+
+    const topicsByClass = document.getElementsByClassName("topic");
+    console.log(topicsByClass);
+    // Output: HTMLCollection(3) ["Document", "Window", "Elements"]
+
+    const topicsByTag = document.getElementsByTagName("li");
+    console.log(topicsByTag);
+    // Output: HTMLCollection(3) [li, li, li]
+
+    const topicsBySelector = document.querySelectorAll(".topic");
+    console.log(topicsBySelector);
+    // Output: NodeList(3) [li.topic, li.topic, li.topic]
+
+    console.log(topicsBySelector[0]);
+    // Output: <li class="topic">Document</li>
+
+    // HTMLCollection and NodeList are array-like, not true arrays.
+    // Array.from() converts a collection so array methods can be used.
+    const topicNames = Array.from(topicsBySelector)
+      .map((topic) => topic.textContent);
+
+    console.log(topicNames);
+    // Output: ["Document", "Window", "Elements"]
+
+
+    // ============================================================
+    // 5. Updating attributes and styles
+    // ============================================================
+
+    heading.setAttribute("data-status", "learning");
+    console.log(heading.getAttribute("data-status"));
+    // Output: "learning"
+
+    heading.classList.add("active");
+    heading.classList.remove("heading");
+
+    console.log(heading.className);
+    // Output: "active"
+
+    heading.style.color = "green";
+    // Output: The h1 text becomes green.
+
+
+    // ============================================================
+    // 6. Creating and inserting an element
+    // ============================================================
+
+    const newItem = document.createElement("li");
+    newItem.className = "topic";
+    newItem.textContent = "Interview Preparation";
+
+    document.querySelector("#topics ul").appendChild(newItem);
+    // Output: A fourth li is added to the topic list.
+
+    console.log(document.querySelectorAll(".topic").length);
+    // Output: 4
+
+
+    // ============================================================
+    // 7. Fast interview reference
+    // ============================================================
+
+    /*
+    DOM:
+      DOM is a tree-like object representation of an HTML document.
+
+    document:
+      Entry point for accessing and changing page elements.
+
+    window:
+      Browser-level object containing document, location, and global APIs.
+
+    getElementById:
+      Returns one element by id, or null.
+
+    getElementsByClassName / getElementsByTagName:
+      Return live HTMLCollections.
+
+    querySelector:
+      Returns the first matching element.
+
+    querySelectorAll:
+      Returns a static NodeList containing all matches.
+
+    innerHTML:
+      Gets or sets HTML content inside an element.
+
+    innerText:
+      Returns rendered visible text.
+
+    textContent:
+      Returns all text content, including hidden text.
+
+    classList:
+      Adds, removes, toggles, or checks CSS classes safely.
+
+    createElement + appendChild:
+      Creates and adds a new DOM node.
+    */
+  </script>
+</body>
+</html>

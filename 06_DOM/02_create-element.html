@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Create a New Element in DOM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      border: 2px solid #333;
+      max-width: 500px;
+      padding: 16px;
+    }
+
+    .day {
+      background: #f2f2f2;
+      margin: 6px 0;
+      padding: 8px;
+    }
+
+    .highlight {
+      background: #ffe083;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Creating Elements in the DOM</h1>
+
+  <div class="container" id="week">
+    <div class="day">Monday</div>
+    <div class="day">Tuesday</div>
+    <div class="day">Wednesday</div>
+  </div>
+
+  <ul id="language-list">
+    <li>JavaScript</li>
+  </ul>
+
+  <script>
+    // ============================================================
+    // 1. DOM traversal: parent and child relationships
+    // ============================================================
+
+    const container = document.querySelector(".container");
+
+    console.log(container.children);
+    // Output: HTMLCollection containing Monday, Tuesday and Wednesday divs.
+
+    console.log(container.firstElementChild);
+    // Output: <div class="day">Monday</div>
+
+    console.log(container.lastElementChild);
+    // Output: <div class="day">Wednesday</div>
+
+    console.log(container.firstElementChild.parentElement);
+    // Output: <div class="container" id="week">...</div>
+
+    const firstDay = container.firstElementChild;
+
+    console.log(firstDay.nextElementSibling);
+    // Output: <div class="day">Tuesday</div>
+
+    console.log(container.lastElementChild.previousElementSibling);
+    // Output: <div class="day">Tuesday</div>
+
+    console.log(container.childNodes);
+    // Output: NodeList containing text nodes, elements and whitespace.
+    // Interviews: childNodes counts text/whitespace nodes; children does not.
+
+
+    // ============================================================
+    // 2. Creating an element with document.createElement()
+    // ============================================================
+
+    const friday = document.createElement("div");
+
+    console.log(friday);
+    // Output: <div></div>
+    // It exists in memory but is not yet visible on the page.
+
+    console.log(friday instanceof Node);
+    // Output: true
+
+
+    // ============================================================
+    // 3. Setting content
+    // ============================================================
+
+    friday.textContent = "Friday";
+    // Recommended for plain text because it is safer than innerHTML.
+
+    console.log(friday);
+    // Output: <div>Friday</div>
+
+
+    // ============================================================
+    // 4. Setting id, class and attributes
+    // ============================================================
+
+    friday.id = "friday";
+    friday.className = "day";
+
+    // setAttribute() is useful for any HTML attribute.
+    friday.setAttribute("title", "Fifth day of the week");
+    friday.setAttribute("data-day", "5");
+
+    console.log(friday.id);
+    // Output: "friday"
+
+    console.log(friday.className);
+    // Output: "day"
+
+    console.log(friday.getAttribute("title"));
+    // Output: "Fifth day of the week"
+
+    friday.classList.add("highlight");
+    friday.classList.remove("highlight");
+
+
+    // ============================================================
+    // 5. Inserting the element
+    // ============================================================
+
+    // appendChild() adds the element as the last child.
+    container.appendChild(friday);
+
+    console.log(container.lastElementChild);
+    // Output: <div id="friday" class="day" title="...">Friday</div>
+
+    const thursday = document.createElement("div");
+    thursday.className = "day";
+    thursday.textContent = "Thursday";
+
+    // insertBefore(newNode, referenceNode) inserts at a specific position.
+    container.insertBefore(thursday, friday);
+
+    // Modern alternative:
+    // friday.before(thursday) or friday.after(saturday)
+    const saturday = document.createElement("div");
+    saturday.className = "day";
+    saturday.textContent = "Saturday";
+    friday.after(saturday);
+
+    console.log(Array.from(container.children).map((day) => day.textContent));
+    // Output: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+
+    // ============================================================
+    // 6. Creating multiple elements efficiently
+    // ============================================================
+
+    // A DocumentFragment is an off-DOM container.
+    // Add all nodes here, then update the real DOM once.
+    const languageList = document.querySelector("#language-list");
+    const fragment = document.createDocumentFragment();
+    const languages = ["Python", "Java", "C++"];
+
+    languages.forEach((language) => {
+      const listItem = document.createElement("li");
+      listItem.textContent = language;
+      fragment.appendChild(listItem);
+    });
+
+    languageList.appendChild(fragment);
+
+    console.log(Array.from(languageList.children).map((item) => item.textContent));
+    // Output: ["JavaScript", "Python", "Java", "C++"]
+
+
+    // ============================================================
+    // 7. Updating, cloning and removing elements
+    // ============================================================
+
+    const pythonItem = languageList.children[1];
+    pythonItem.textContent = "Python 3";
+    pythonItem.classList.toggle("highlight");
+    // Output: toggles "highlight"; it is added if missing.
+
+    const javaScriptClone = languageList.firstElementChild.cloneNode(true);
+    javaScriptClone.textContent = "JavaScript (cloned)";
+    languageList.prepend(javaScriptClone);
+    // prepend() inserts as the first child.
+
+    javaScriptClone.remove();
+    // remove() completely removes the element from the DOM.
+
+    console.log(languageList.children.length);
+    // Output: 4
+
+
+    // ============================================================
+    // 8. Creating elements with template literals
+    // ============================================================
+
+    // innerHTML is shorter, but should only be used for trusted HTML.
+    const safeItem = document.createElement("li");
+    safeItem.innerHTML = "<strong>Go</strong>";
+    languageList.appendChild(safeItem);
+
+    console.log(languageList.lastElementChild.textContent);
+    // Output: "Go"
+
+
+    // ============================================================
+    // 9. Replacing elements
+    // ============================================================
+
+    const cPlusPlusItem = languageList.children[3];
+    const rustItem = document.createElement("li");
+    rustItem.textContent = "Rust";
+
+    cPlusPlusItem.replaceWith(rustItem);
+    // replaceWith() replaces C++ with Rust.
+
+    console.log(Array.from(languageList.children).map((item) => item.textContent));
+    // Output: ["JavaScript", "Python 3", "Java", "Rust", "Go"]
+
+
+    // ============================================================
+    // 10. Interview quick reference
+    // ============================================================
+
+    /*
+    createElement(tagName)
+      Creates an element node without attaching it to the document.
+
+    textContent
+      Safest common choice for plain text.
+
+    setAttribute(name, value)
+      Sets an HTML attribute.
+
+    appendChild(node)
+      Adds a node as the last child of an existing parent.
+
+    insertBefore(newNode, referenceNode)
+      Inserts at a specified position.
+
+    before() / after() / prepend() / append()
+      Modern DOM insertion methods.
+
+    replaceWith()
+      Replaces an element with a node or text.
+
+    remove()
+      Removes an element from the DOM.
+
+    cloneNode(false)
+      Clones the element but not its child nodes.
+
+    cloneNode(true)
+      Deep clones the element and all descendants.
+
+    createDocumentFragment()
+      Creates an off-DOM container for an efficient single insertion.
+
+    childNodes
+      Includes element and text/whitespace nodes.
+
+    children
+      Includes element nodes only.
+
+    childElementCount
+      Returns the number of child elements.
+    */
+
+    console.log(container.childElementCount);
+    // Output: 6
+  </script>
+</body>
+</html>
